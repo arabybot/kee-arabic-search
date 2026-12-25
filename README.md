@@ -26,7 +26,7 @@ It is made for Windows with KeePass 2.x, and was tried with 2.62. Nobody has tri
 
 ## Your passwords
 
-- Passwords and every field that KeePass protects are left out of the search.
+- Passwords are left out of the search, and so is every field of your own that you marked as protected.
 - Nothing is sent anywhere and nothing is written to the database. The plugin has no network code. KeePass itself reads a small file with the newest version number when *you* use **Help > Check for Updates**.
 - The window closes when KeePass locks the database.
 
