@@ -1,0 +1,29 @@
+name: Tests
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build, and try it inside KeePass
+        shell: powershell
+        run: test\run.ps1 results
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: results
+          path: |
+            results
+            dist
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/KeeArabicSearch.dll dist/KeeArabicSearch.plgx --title "$GITHUB_REF_NAME" --notes-file docs/release.md
